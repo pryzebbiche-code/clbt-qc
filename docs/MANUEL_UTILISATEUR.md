@@ -12,12 +12,11 @@ Installer l'application : Android/Chrome « Installer », iPhone/Safari « Parta
 5. Série **incomplète** = tous les niveaux attendus ne sont pas saisis : elle n'est jamais considérée comme conforme.
 6. Série **rejetée** : une non-conformité est ouverte ; ne pas valider les résultats patients de la série avant décision du biologiste (l'application n'est pas reliée au SIL).
 
-3. **Fichier par paramètre** (onglet « Fichier par paramètre ») : pour reprendre un historique ou saisir plusieurs jours d'un même paramètre.
-   - Choisir l'automate puis le paramètre ; **Télécharger le modèle Excel** (colonnes Date ; Heure ; Série ; un niveau par colonne ; Commentaire, et une feuille « Mode d'emploi » avec les lots et cibles).
-   - Une ligne = une série. Date JJ/MM/AAAA obligatoire ; heure par défaut 08:00 ; série par défaut AAAAMMJJ-1.
-   - **Importer le fichier rempli** : contrôle ligne par ligne (date, valeurs, cible approuvée à la date) et prévisualisation du Z. Rien n'est enregistré avant « Enregistrer N série(s) ».
-   - Les lignes sont envoyées une à une, dans l'ordre chronologique, au serveur qui applique les règles de Westgard ; une ligne déjà enregistrée est ignorée (pas de répétition implicite). On peut arrêter puis reprendre.
-   - **Exporter** (même onglet) : classeur Excel du paramètre sur une période — données détaillées (Z, règles, statuts), tableau au format du modèle, statistiques par niveau.
+3. **Fichier par paramètre** (onglet « Fichier par paramètre ») : un paramètre, tous ses niveaux, plusieurs dates.
+   - Choisir l'automate puis le paramètre. Deux boutons :
+   - **Exporter le fichier Excel** : feuille « Saisie » avec les séries déjà en base sur 12 mois (lignes grises) et 200 lignes vides à remplir (jaunes) ; colonnes Date ; Heure ; Série ; un niveau par colonne ; Commentaire. Feuilles complémentaires : mode d'emploi (lots, cibles), détail (Z, règles), statistiques.
+   - Remplir une ligne par date (JJ/MM/AAAA ; heure 08:00 par défaut ; série AAAAMMJJ-1 par défaut).
+   - **Importer le fichier Excel** : contrôle ligne par ligne (date, valeurs, cible approuvée à la date), aperçu du Z ; les valeurs déjà en base sont reconnues et ne sont ni réenregistrées ni modifiées. Rien n'est enregistré avant « Enregistrer N série(s) » ; envoi chronologique au serveur (règles de Westgard), arrêt/reprise possibles.
 
 ## Lire les cartes
 Cartes de Levey-Jennings : moyenne, ±1, ±2, ±3 ET ; ● vert conforme, ▲ orange avertissement, ✕ rouge rejet, ○ gris contrôle manquant ; lignes bleues = événements (C calibration, M maintenance, L lot de réactif, A action corrective, T nouvelle cible). Survoler ou toucher un point pour le détail ; boutons zoom, navigation, PNG, impression/PDF, plein écran. Mode « Multiniveau » : niveaux superposés en Z-scores, chaque niveau avec sa couleur et son symbole.

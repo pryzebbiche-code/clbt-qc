@@ -4,6 +4,9 @@
 - Saisie › onglet **Fichier par paramètre** : modèle Excel par paramètre et par automate, import en masse de plusieurs séries (une ligne par date) avec contrôle ligne par ligne, envoi chronologique au moteur serveur, arrêt/reprise ; export Excel du paramètre (données, tableau réimportable, statistiques).
 - `lib/qc/param-import.ts` + 10 tests (dates Excel/JJ-MM-AAAA, heures, qualitatif, doublons, aller-retour .xlsx).
 
+## [1.1.1] — 2026-12-08
+- Fichier par paramètre simplifié en deux boutons : **Exporter le fichier Excel** (séries en base en gris + 200 lignes à remplir, mode d'emploi, détail, statistiques) et **Importer le fichier Excel** (valeurs déjà en base détectées et ignorées, seules les nouvelles sont enregistrées).
+
 ## [1.0.1] — 2026-12-08
 - Migration 7 : retrait du droit d'exécution PUBLIC/anon sur les fonctions (faille détectée par le contrôle de sécurité Supabase) ; search_path figé partout.
 - Données de démonstration : chargeur compact (41 Ko au lieu de 1,1 Mo), Z-scores au centième, identifiants déterministes.

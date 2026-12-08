@@ -95,4 +95,16 @@ describe('fichier xlsx réel', () => {
   const out = parseParamTable(t, [{ id: 'a', level_code: 'L1', level_name: null, kind: 'quantitative' }, { id: 'b', level_code: 'L2', level_name: null, kind: 'quantitative' }], { now: new Date(2026, 11, 8) });
   expect(out.rows.map((r) => [r.at?.getDate(), r.at?.getHours(), r.at?.getMinutes(), r.runCode, r.values.map((v) => v.value), r.errors])).toEqual([[2, 8, 0, '20261102-1', [1, 2], []], [3, 9, 30, '20261103-1', [1.05, 2.4], []]]);
 });
+  it('fichier exporté (lignes grises + lignes jaunes vides) puis complété', async () => {
+  const wb = new ExcelJS.Workbook(); const ws = wb.addWorksheet('Saisie');
+  ws.columns = [{ header: 'Date', key: 'date' }, { header: 'Heure', key: 'h' }, { header: 'Série', key: 'run' }, { header: 'L1', key: 'c_a' }, { header: 'L2', key: 'c_b' }, { header: 'Commentaire', key: 'com' }];
+  ws.addRow({ date: new Date(Date.UTC(2026, 10, 2)), h: '07:30', run: '20261102-1', c_a: 1, c_b: 2 });
+  for (let i = 0; i < 5; i++) { const r = ws.addRow({}); for (let c = 1; c <= 5; c++) r.getCell(c).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFF7D6' } }; }
+  for (let i = 2; i <= 7; i++) { ws.getCell(i, 1).numFmt = 'dd/mm/yyyy'; ws.getCell(i, 2).numFmt = '@'; }
+  ws.getCell(3, 1).value = new Date(Date.UTC(2026, 10, 4)); ws.getCell(3, 4).value = 1.1; ws.getCell(3, 5).value = '2,2';
+  const wb2 = new ExcelJS.Workbook(); await wb2.xlsx.load(await wb.xlsx.writeBuffer() as ArrayBuffer);
+  const t: unknown[][] = []; (wb2.getWorksheet('Saisie') ?? wb2.worksheets[0]).eachRow({ includeEmpty: false }, (r) => t.push((r.values as unknown[]).slice(1)));
+  const out = parseParamTable(t, [{ id: 'a', level_code: 'L1', level_name: null, kind: 'quantitative' }, { id: 'b', level_code: 'L2', level_name: null, kind: 'quantitative' }], { now: new Date(2026, 11, 8) });
+  expect(out.rows.map((r) => [r.runCode, r.at?.getHours(), r.at?.getMinutes(), r.values.map((v) => v.value), r.errors])).toEqual([['20261102-1', 7, 30, [1, 2], []], ['20261104-1', 8, 0, [1.1, 2.2], []]]);
+});
 });

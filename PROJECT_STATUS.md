@@ -19,7 +19,7 @@ Fournir l'archive du dépôt et ce fichier. Points d'entrée : `lib/qc/engine.ts
 - Supabase Auth à configurer : Site URL = https://clbt-qc-demo.vercel.app ; Redirect URL = https://clbt-qc-demo.vercel.app/auth/callback.
 
 ## V1.1.0 (08/12/2026)
-- Import/export Excel **par paramètre** (Saisie › Fichier par paramètre). Testé : 103 tests unitaires réussis (dont 10 pour cet import, avec aller-retour .xlsx) ; compilation OK. Non testé en conditions réelles avec un compte connecté.
+- Import/export Excel **par paramètre** (Saisie › Fichier par paramètre) : bouton Exporter (fichier à remplir) + bouton Importer (V1.1.1). Testé : 104 tests unitaires réussis (dont 11 pour cet import, avec aller-retour .xlsx) ; compilation OK. Non testé en conditions réelles avec un compte connecté.
 - Tant que `NEXT_PUBLIC_APP_ENV=demo`, les résultats saisis ou importés sont marqués « démo ». Purge des données fictives + passage en production : en attente de confirmation.
 
 ## À valider par le laboratoire (priorité 1)
