@@ -1,0 +1,53 @@
+{
+  "name": "clbt-qc",
+  "version": "1.0.1",
+  "private": true,
+  "description": "CLBT Quality Control — gestion des contrôles qualité internes (Laboratoire Central de Biologie et de Toxicologie, EHS Ali Aït Idir)",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:sql": "bash supabase/tests/run_local.sh",
+    "icons": "node scripts/generate-icons.mjs",
+    "demo:seed": "tsx scripts/generate-demo-seed.ts > supabase/seed/demo_seed.sql",
+    "test:integration": "INTEGRATION_DATABASE_URL=${INTEGRATION_DATABASE_URL:-postgres://app_owner:owner@127.0.0.1/clbt_int} vitest run tests/integration",
+    "test:all": "bash supabase/tests/run_local.sh && npm run test:integration && npm test"
+  },
+  "dependencies": {
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.120.0",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "exceljs": "4.4.0",
+    "lucide-react": "1.88.0",
+    "next": "15.5.29",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "recharts": "3.11.3",
+    "server-only": "0.0.1",
+    "tailwind-merge": "3.7.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "22.20.7",
+    "@types/pg": "^8.23.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.2.3",
+    "eslint": "9.39.5",
+    "eslint-config-next": "15.5.29",
+    "pg": "^8.23.1",
+    "sharp": "0.35.6",
+    "tailwindcss": "4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "3.2.4"
+  }
+}

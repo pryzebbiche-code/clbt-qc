@@ -1,0 +1,10 @@
+create table public.profiles(id uuid primary key references auth.users(id), approved boolean not null default false, role text not null default 'operator' check(role in ('admin','operator','auditor')));
+create table public.targets(id uuid primary key default gen_random_uuid(), unit text not null, instrument text not null, parameter text not null, method text not null, reagent text not null, lot text not null, level text not null, measure text not null, mean double precision not null, sd double precision not null check(sd>0), rules text[] not null, created_at timestamptz default now());
+create table public.results(id uuid primary key default gen_random_uuid(), target_id uuid not null references targets(id), run text not null, measured double precision not null, date timestamptz not null, operator uuid not null default auth.uid() references auth.users(id), comment text default '', created_at timestamptz default now(), unique(target_id,run));
+create function public.allowed(roles text[]) returns boolean language sql stable security definer set search_path=public as $$ select exists(select 1 from profiles where id=auth.uid() and approved and role=any(roles)) $$;
+alter table profiles enable row level security; alter table targets enable row level security; alter table results enable row level security;
+create policy own_profile on profiles for select to authenticated using(id=auth.uid());
+create policy read_targets on targets for select to authenticated using(allowed(array['admin','operator','auditor']));
+create policy add_targets on targets for insert to authenticated with check(allowed(array['admin']));
+create policy read_results on results for select to authenticated using(allowed(array['admin','operator','auditor']));
+create policy add_results on results for insert to authenticated with check(allowed(array['admin','operator']) and operator=auth.uid());

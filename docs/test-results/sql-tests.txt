@@ -1,0 +1,69 @@
+== Base V0.2 existante
+ targets V0.2 conservées : 1
+ résultats V0.2 conservés : 5
+ résultats repris : 5
+ profil admin V0.2 → super_admin/active
+== Ré-exécution des migrations (idempotence)
+ après ré-exécution, résultats repris : 5
+== Installation neuve + tests fonctionnels
+OK — 5 profils de rôle
+OK — 13 règles statistiques
+OK — 4 unités CLBT préconfigurées
+OK — paramètres indicatifs préconfigurés
+OK — nouveau compte en attente de validation
+OK — CV cible calculé (100 × ET / moyenne)
+OK — technicien : ne voit que les automates de son unité
+OK — technicien : ne voit que les niveaux de son unité
+OK (refus attendu) — insertion directe d'un résultat : new row violates row-level security policy for table "qc_results"
+OK (refus attendu) — appel direct de qc_commit par un utilisateur : permission denied for function qc_commit
+OK (refus attendu) — auto-élévation de privilèges : Modification du rôle ou du statut réservée aux administrateurs.
+OK (refus attendu) — création de cible sans config.manage : new row violates row-level security policy for table "target_versions"
+OK — technicien : journal d'audit invisible
+OK — compte non approuvé : aucune donnée
+OK (refus attendu) — lecture anonyme : permission denied for table parameters
+OK — qc_commit : série rejetée
+OK — violation persistée
+OK — alerte persistée en base
+OK — non-conformité ouverte automatiquement
+OK — audit : opérateur tracé comme acteur
+OK — série incomplète non déclarée conforme
+OK (refus attendu) — Z-score falsifié : Incohérence du Z-score transmis (niveau L2).
+OK — transaction annulée intégralement
+OK (refus attendu) — saisie hors de l'unité autorisée : Saisie non autorisée sur cet automate.
+OK (refus attendu) — saisie par un auditeur : Saisie non autorisée sur cet automate.
+OK — répétition : résultat initial conservé
+OK — violation initiale conservée après répétition
+OK — statut recalculé sur la dernière mesure (L3 manquant)
+OK — correction : donnée originale conservée (état corrigé)
+OK — correction : révision justifiée
+OK — audit : justification enregistrée
+OK (refus attendu) — modification d'une valeur enregistrée : Un résultat enregistré ne peut pas être modifié : créer une correction tracée.
+OK (refus attendu) — suppression d'un résultat : Suppression interdite sur qc_results : utiliser une annulation tracée.
+OK (refus attendu) — suppression du journal d'audit : Le journal audit_logs est protégé en écriture.
+OK (refus attendu) — modification du journal d'audit : Le journal audit_logs est protégé en écriture.
+OK (refus attendu) — modification d'une cible approuvée : Une version de cible approuvée est figée : créer une nouvelle version.
+OK (refus attendu) — validation directe d'une série incomplète : Une série incomplete ne peut pas être validée directement : documenter l'action corrective ou compléter la série.
+OK (refus attendu) — clôture d'alerte sans commentaire : Commentaire de résolution obligatoire.
+OK (refus attendu) — retour arrière du statut d'alerte : Retour à un statut antérieur interdit.
+OK (refus attendu) — clôture de NC sans décision du biologiste : La décision du biologiste est obligatoire avant clôture.
+OK — nouvelle cible approuvée : version précédente datée
+OK — current_target retourne la version en vigueur
+OK — current_target historique (saisie rétrospective)
+OK — NC clôturée et signée
+OK — auditeur : lecture des résultats et du journal
+OK (refus attendu) — auditeur : action sur une alerte : Action non autorisée.
+OK (refus attendu) — auditeur : écriture de configuration : new row violates row-level security policy for table "instruments"
+OK — alertes planifiées générées (péremption, contrôles manquants)
+OK — alerte lot proche de la péremption
+OK — alertes planifiées idempotentes (dédoublonnage)
+TESTS SQL FONCTIONNELS : TERMINÉS SANS ÉCHEC
+OK — vue v_daily_status lisible par le technicien (son unité)
+OK — fonction level_stats
+OK — vues : aucune donnée pour un compte non approuvé
+TESTS DES VUES : TERMINÉS SANS ÉCHEC
+OK — anonyme : alertes planifiées non exécutables
+OK — anonyme : lecture d'une cible impossible
+OK — aucune fonction SECURITY DEFINER exécutable par anon
+OK — droits d'exécution attendus (authenticated / service_role)
+TESTS ANONYMES : TERMINÉS SANS ÉCHEC
+== Base d'intégration (tests TypeScript ↔ PostgreSQL)

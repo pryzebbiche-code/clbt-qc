@@ -1,0 +1,237 @@
+
+ RUN  v3.2.4 /home/claude/clbt-qc
+
+ × tests/integration/commit.int.test.ts > Intégration saisie → moteur → base > série conforme complète (2 niveaux) 28ms
+   → Un résultat existe déjà pour ce niveau dans cette série. Confirmer qu’il s’agit d’une répétition (le résultat initial sera conservé).
+ × tests/integration/commit.int.test.ts > Intégration saisie → moteur → base > série incomplète 4ms
+   → Un résultat existe déjà pour ce niveau dans cette série. Confirmer qu’il s’agit d’une répétition (le résultat initial sera conservé).
+ × tests/integration/commit.int.test.ts > Intégration saisie → moteur → base > 2_2s inter-séries détectée à partir de l’historique en base 3ms
+   → Un résultat existe déjà pour ce niveau dans cette série. Confirmer qu’il s’agit d’une répétition (le résultat initial sera conservé).
+ × tests/integration/commit.int.test.ts > Intégration saisie → moteur → base > R_4s intra-série (L1 −2,5 ET ; L2 +2,5 ET) 3ms
+   → Un résultat existe déjà pour ce niveau dans cette série. Confirmer qu’il s’agit d’une répétition (le résultat initial sera conservé).
+ × tests/integration/commit.int.test.ts > Intégration saisie → moteur → base > doublon détecté (409) puis répétition sans écrasement 28ms
+   → expected 3 to be 2 // Object.is equality
+ ✓ tests/integration/commit.int.test.ts > Intégration saisie → moteur → base > unité incompatible refusée 7ms
+ × tests/integration/commit.int.test.ts > Intégration saisie → moteur → base > saisie rétrospective signalée 3ms
+   → Un résultat existe déjà pour ce niveau dans cette série. Confirmer qu’il s’agit d’une répétition (le résultat initial sera conservé).
+ ✓ tests/integration/commit.int.test.ts > Intégration saisie → moteur → base > RLS : un technicien de toxicologie ne voit pas les niveaux de biochimie 1ms
+ × tests/integration/commit.int.test.ts > Intégration saisie → moteur → base > contrôle qualitatif non conforme 4ms
+   → Un résultat existe déjà pour ce niveau dans cette série. Confirmer qu’il s’agit d’une répétition (le résultat initial sera conservé).
+ ✓ tests/integration/commit.int.test.ts > Intégration saisie → moteur → base > aucune cible approuvée avant la date de série 2ms
+ ✓ tests/engine.test.ts > Z-score > calcule (x − m) / ET 1ms
+ ✓ tests/engine.test.ts > Z-score > refuse un ET nul, négatif ou non numérique 0ms
+ ✓ tests/engine.test.ts > Z-score > le moteur refuse un point non calculable 1ms
+ ✓ tests/engine.test.ts > 1_2s (avertissement) > exactement à +2 ET : non déclenchée 1ms
+ ✓ tests/engine.test.ts > 1_2s (avertissement) > au-delà de +2 ET : déclenchée 0ms
+ ✓ tests/engine.test.ts > 1_2s (avertissement) > au-delà de −2 ET : déclenchée 0ms
+ ✓ tests/engine.test.ts > 1_2s (avertissement) > gravité par défaut = avertissement, statut warning 0ms
+ ✓ tests/engine.test.ts > 1_3s > exactement à ±3 ET : non déclenchée 0ms
+ ✓ tests/engine.test.ts > 1_3s > au-delà : déclenchée des deux côtés 0ms
+ ✓ tests/engine.test.ts > 1_3s > valeur aberrante (z = 15) : rejet 0ms
+ ✓ tests/engine.test.ts > 2_2s > deux consécutifs > +2 ET, même niveau, inter-séries 0ms
+ ✓ tests/engine.test.ts > 2_2s > deux consécutifs < −2 ET 0ms
+ ✓ tests/engine.test.ts > 2_2s > côtés opposés : non déclenchée 0ms
+ ✓ tests/engine.test.ts > 2_2s > limite exacte (2,0) : non déclenchée 0ms
+ ✓ tests/engine.test.ts > 2_2s > non consécutifs : non déclenchée 0ms
+ ✓ tests/engine.test.ts > 2_2s > intra-série, deux niveaux 0ms
+ ✓ tests/engine.test.ts > R_4s > intra-série : +2,1 et −2,1 0ms
+ ✓ tests/engine.test.ts > R_4s > jamais entre deux séries différentes 0ms
+ ✓ tests/engine.test.ts > R_4s > jamais entre deux séries successives d’un même niveau 0ms
+ ✓ tests/engine.test.ts > R_4s > limites exactes ±2 : non déclenchée 0ms
+ ✓ tests/engine.test.ts > R_4s > écart > 4 ET sans franchir ±2 de part et d’autre : non déclenchée (définition officielle) 0ms
+ ✓ tests/engine.test.ts > 4_1s et 3_1s > 4_1s : quatre > +1 ET 0ms
+ ✓ tests/engine.test.ts > 4_1s et 3_1s > 4_1s : trois seulement 0ms
+ ✓ tests/engine.test.ts > 4_1s et 3_1s > 4_1s : limite exacte 1,0 0ms
+ ✓ tests/engine.test.ts > 4_1s et 3_1s > 4_1s : côté négatif 0ms
+ ✓ tests/engine.test.ts > 4_1s et 3_1s > 4_1s inter-niveaux inter-séries (2 niveaux × 2 séries) 0ms
+ ✓ tests/engine.test.ts > 4_1s et 3_1s > 3_1s : trois > +1 ET 0ms
+ ✓ tests/engine.test.ts > Règles « x » (même côté de la moyenne) > 6x : 6 points du même côté 0ms
+ ✓ tests/engine.test.ts > Règles « x » (même côté de la moyenne) > 6x : 5 points seulement 0ms
+ ✓ tests/engine.test.ts > Règles « x » (même côté de la moyenne) > 6x : un z = 0 interrompt la séquence 0ms
+ ✓ tests/engine.test.ts > Règles « x » (même côté de la moyenne) > 8x : 8 points du même côté 0ms
+ ✓ tests/engine.test.ts > Règles « x » (même côté de la moyenne) > 8x : 7 points seulement 0ms
+ ✓ tests/engine.test.ts > Règles « x » (même côté de la moyenne) > 8x : un z = 0 interrompt la séquence 0ms
+ ✓ tests/engine.test.ts > Règles « x » (même côté de la moyenne) > 9x : 9 points du même côté 0ms
+ ✓ tests/engine.test.ts > Règles « x » (même côté de la moyenne) > 9x : 8 points seulement 0ms
+ ✓ tests/engine.test.ts > Règles « x » (même côté de la moyenne) > 9x : un z = 0 interrompt la séquence 0ms
+ ✓ tests/engine.test.ts > Règles « x » (même côté de la moyenne) > 10x : 10 points du même côté 0ms
+ ✓ tests/engine.test.ts > Règles « x » (même côté de la moyenne) > 10x : 9 points seulement 0ms
+ ✓ tests/engine.test.ts > Règles « x » (même côté de la moyenne) > 10x : un z = 0 interrompt la séquence 0ms
+ ✓ tests/engine.test.ts > Règles « x » (même côté de la moyenne) > 12x : 12 points du même côté 0ms
+ ✓ tests/engine.test.ts > Règles « x » (même côté de la moyenne) > 12x : 11 points seulement 0ms
+ ✓ tests/engine.test.ts > Règles « x » (même côté de la moyenne) > 12x : un z = 0 interrompt la séquence 0ms
+ ✓ tests/engine.test.ts > Règles « x » (même côté de la moyenne) > 10x inter-niveaux : 5 séries × 2 niveaux 0ms
+ ✓ tests/engine.test.ts > 2of3_2s > deux sur trois > +2 ET dont le dernier 0ms
+ ✓ tests/engine.test.ts > 2of3_2s > dernier point non concerné : non déclenchée (déjà signalée) 0ms
+ ✓ tests/engine.test.ts > 2of3_2s > côtés opposés 0ms
+ ✓ tests/engine.test.ts > 2of3_2s > intra-série, 3 niveaux 0ms
+ ✓ tests/engine.test.ts > 7T (tendance complémentaire) > 7 croissants stricts 0ms
+ ✓ tests/engine.test.ts > 7T (tendance complémentaire) > 7 décroissants stricts 0ms
+ ✓ tests/engine.test.ts > 7T (tendance complémentaire) > égalité : non stricte, non déclenchée 0ms
+ ✓ tests/engine.test.ts > 7T (tendance complémentaire) > 6 points seulement 0ms
+ ✓ tests/engine.test.ts > Ordre chronologique, rétrospectif, dates identiques > saisie rétrospective : seul l’historique antérieur est utilisé 0ms
+ ✓ tests/engine.test.ts > Ordre chronologique, rétrospectif, dates identiques > dates identiques : départage par ordre de saisie 0ms
+ ✓ tests/engine.test.ts > Répétitions > la répétition remplace la mesure initiale dans la séquence 0ms
+ ✓ tests/engine.test.ts > Répétitions > la violation initiale est conservée (évaluation indépendante) 0ms
+ ✓ tests/engine.test.ts > Changements de lot et de cible > l’appelant restreint l’historique au lot : pas de séquence à travers un changement de lot 0ms
+ ✓ tests/engine.test.ts > Changements de lot et de cible > changement de cible : les Z sont calculés avec la cible en vigueur 0ms
+ ✓ tests/engine.test.ts > Niveaux multiples et saisie groupée > evaluateBatch : chaque point rejoint l’historique (R_4s sur le second niveau) 1ms
+ ✓ tests/engine.test.ts > Niveaux multiples et saisie groupée > niveaux indépendants : la séquence intra-niveau ignore les autres niveaux 0ms
+ ✓ tests/engine.test.ts > Statut de série > série incomplète ≠ conforme 0ms
+ ✓ tests/engine.test.ts > Statut de série > série vide = en attente 0ms
+ ✓ tests/engine.test.ts > Statut de série > rejet prioritaire même incomplète 0ms
+ ✓ tests/engine.test.ts > Statut de série > complète avec avertissement 0ms
+ ✓ tests/engine.test.ts > Statut de série > complète conforme 0ms
+ ✓ tests/engine.test.ts > Configuration des règles > le réglage le plus spécifique l’emporte 0ms
+ ✓ tests/engine.test.ts > Configuration des règles > 13 règles disponibles 0ms
+ ✓ tests/stats.test.ts > Statistiques descriptives > ET échantillonnal (n − 1) 1ms
+ ✓ tests/stats.test.ts > Statistiques descriptives > médiane paire 0ms
+ ✓ tests/stats.test.ts > Statistiques descriptives > CV 0ms
+ ✓ tests/stats.test.ts > Statistiques descriptives > n = 1 : ET non calculable 0ms
+ ✓ tests/stats.test.ts > Statistiques descriptives > aucune donnée 0ms
+ ✓ tests/stats.test.ts > Statistiques descriptives > valeurs non numériques ignorées 0ms
+ ✓ tests/stats.test.ts > Statistiques descriptives > moyenne nulle ou négative : CV non calculé 0ms
+ ✓ tests/stats.test.ts > Statistiques descriptives > min / max 0ms
+ ✓ tests/stats.test.ts > Biais, ET, Sigma > biais relatif 0ms
+ ✓ tests/stats.test.ts > Biais, ET, Sigma > référence absente 0ms
+ ✓ tests/stats.test.ts > Biais, ET, Sigma > référence nulle : division par zéro évitée 0ms
+ ✓ tests/stats.test.ts > Biais, ET, Sigma > erreur totale = |biais| + 1,65 CV 0ms
+ ✓ tests/stats.test.ts > Biais, ET, Sigma > Sigma = (TEa − |biais|) / CV 0ms
+ ✓ tests/stats.test.ts > Biais, ET, Sigma > Sigma non calculé sans TEa 0ms
+ ✓ tests/stats.test.ts > Biais, ET, Sigma > Sigma non calculé si CV = 0 0ms
+ ✓ tests/stats.test.ts > Biais, ET, Sigma > taux sur effectif nul 0ms
+ ✓ tests/stats.test.ts > Analyse des saisies > virgule décimale 1ms
+ ✓ tests/stats.test.ts > Analyse des saisies > point décimal 0ms
+ ✓ tests/stats.test.ts > Analyse des saisies > espaces insécables 0ms
+ ✓ tests/stats.test.ts > Analyse des saisies > séparateurs ambigus refusés 0ms
+ ✓ tests/stats.test.ts > Analyse des saisies > donnée manquante 0ms
+ ✓ tests/stats.test.ts > Analyse des saisies > texte refusé 0ms
+ ✓ tests/stats.test.ts > Analyse des saisies > copier-coller Excel 0ms
+ ✓ tests/stats.test.ts > Analyse des saisies > CSV point-virgule avec guillemets 0ms
+ ✓ tests/stats.test.ts > Analyse des saisies > unités équivalentes 0ms
+ ✓ tests/stats.test.ts > Analyse des saisies > unités différentes détectées 0ms
+ ✓ tests/stats.test.ts > Analyse des saisies > export CSV : neutralise les formules 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integration/commit.int.test.ts > Intégration saisie → moteur → base > série conforme complète (2 niveaux)
+Error: Un résultat existe déjà pour ce niveau dans cette série. Confirmer qu’il s’agit d’une répétition (le résultat initial sera conservé).
+ ❯ prepareCommit lib/qc/server-evaluate.ts:55:11
+     53|   const duplicates = input.entries.filter((e) => existing.has(e.contro…
+     54|   if (duplicates.length && !input.confirm_repeats) {
+     55|     throw new QcInputError('Un résultat existe déjà pour ce niveau dan…
+       |           ^
+     56|       duplicates.map((d) => byId.get(d.control_level_id)?.level_code));
+     57|   }
+ ❯ commit tests/integration/commit.int.test.ts:16:32
+ ❯ tests/integration/commit.int.test.ts:28:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { status: 409, details: [ 'L1', 'L2' ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/integration/commit.int.test.ts > Intégration saisie → moteur → base > série incomplète
+Error: Un résultat existe déjà pour ce niveau dans cette série. Confirmer qu’il s’agit d’une répétition (le résultat initial sera conservé).
+ ❯ prepareCommit lib/qc/server-evaluate.ts:55:11
+     53|   const duplicates = input.entries.filter((e) => existing.has(e.contro…
+     54|   if (duplicates.length && !input.confirm_repeats) {
+     55|     throw new QcInputError('Un résultat existe déjà pour ce niveau dan…
+       |           ^
+     56|       duplicates.map((d) => byId.get(d.control_level_id)?.level_code));
+     57|   }
+ ❯ commit tests/integration/commit.int.test.ts:16:32
+ ❯ tests/integration/commit.int.test.ts:33:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { status: 409, details: [ 'L1' ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/integration/commit.int.test.ts > Intégration saisie → moteur → base > 2_2s inter-séries détectée à partir de l’historique en base
+Error: Un résultat existe déjà pour ce niveau dans cette série. Confirmer qu’il s’agit d’une répétition (le résultat initial sera conservé).
+ ❯ prepareCommit lib/qc/server-evaluate.ts:55:11
+     53|   const duplicates = input.entries.filter((e) => existing.has(e.contro…
+     54|   if (duplicates.length && !input.confirm_repeats) {
+     55|     throw new QcInputError('Un résultat existe déjà pour ce niveau dan…
+       |           ^
+     56|       duplicates.map((d) => byId.get(d.control_level_id)?.level_code));
+     57|   }
+ ❯ commit tests/integration/commit.int.test.ts:16:32
+ ❯ tests/integration/commit.int.test.ts:38:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { status: 409, details: [ 'L1', 'L2' ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/integration/commit.int.test.ts > Intégration saisie → moteur → base > R_4s intra-série (L1 −2,5 ET ; L2 +2,5 ET)
+Error: Un résultat existe déjà pour ce niveau dans cette série. Confirmer qu’il s’agit d’une répétition (le résultat initial sera conservé).
+ ❯ prepareCommit lib/qc/server-evaluate.ts:55:11
+     53|   const duplicates = input.entries.filter((e) => existing.has(e.contro…
+     54|   if (duplicates.length && !input.confirm_repeats) {
+     55|     throw new QcInputError('Un résultat existe déjà pour ce niveau dan…
+       |           ^
+     56|       duplicates.map((d) => byId.get(d.control_level_id)?.level_code));
+     57|   }
+ ❯ commit tests/integration/commit.int.test.ts:16:32
+ ❯ tests/integration/commit.int.test.ts:45:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { status: 409, details: [ 'L1', 'L2' ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/integration/commit.int.test.ts > Intégration saisie → moteur → base > doublon détecté (409) puis répétition sans écrasement
+AssertionError: expected 3 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 3
+
+ ❯ tests/integration/commit.int.test.ts:53:25
+     51|     expect(r.summary[0].is_repeat).toBe(true);
+     52|     const c = await pool.query(`select count(*)::int n from qc_results…
+     53|     expect(c.rows[0].n).toBe(2);
+       |                         ^
+     54|   });
+     55|   it('unité incompatible refusée', async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/integration/commit.int.test.ts > Intégration saisie → moteur → base > saisie rétrospective signalée
+Error: Un résultat existe déjà pour ce niveau dans cette série. Confirmer qu’il s’agit d’une répétition (le résultat initial sera conservé).
+ ❯ prepareCommit lib/qc/server-evaluate.ts:55:11
+     53|   const duplicates = input.entries.filter((e) => existing.has(e.contro…
+     54|   if (duplicates.length && !input.confirm_repeats) {
+     55|     throw new QcInputError('Un résultat existe déjà pour ce niveau dan…
+       |           ^
+     56|       duplicates.map((d) => byId.get(d.control_level_id)?.level_code));
+     57|   }
+ ❯ commit tests/integration/commit.int.test.ts:16:32
+ ❯ tests/integration/commit.int.test.ts:59:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { status: 409, details: [ 'L1', 'L2' ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/integration/commit.int.test.ts > Intégration saisie → moteur → base > contrôle qualitatif non conforme
+Error: Un résultat existe déjà pour ce niveau dans cette série. Confirmer qu’il s’agit d’une répétition (le résultat initial sera conservé).
+ ❯ prepareCommit lib/qc/server-evaluate.ts:55:11
+     53|   const duplicates = input.entries.filter((e) => existing.has(e.contro…
+     54|   if (duplicates.length && !input.confirm_repeats) {
+     55|     throw new QcInputError('Un résultat existe déjà pour ce niveau dan…
+       |           ^
+     56|       duplicates.map((d) => byId.get(d.control_level_id)?.level_code));
+     57|   }
+ ❯ commit tests/integration/commit.int.test.ts:16:32
+ ❯ tests/integration/commit.int.test.ts:68:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { status: 409, details: [ 'NEG' ] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  7 failed | 96 passed (103)
+   Start at  08:07:41
+   Duration  780ms (transform 140ms, setup 0ms, collect 183ms, tests 102ms, environment 0ms, prepare 136ms)
+

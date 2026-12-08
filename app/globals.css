@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", "Aptos", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --color-night: #102A43;
+  --color-medical: #2563EB;
+  --color-sky: #EAF2FF;
+  --color-mist: #F1F5F9;
+  --color-ok: #16A34A;
+  --color-warn: #F59E0B;
+  --color-bad: #DC2626;
+  --color-event: #2563EB;
+}
+
+:root {
+  --bg: #F1F5F9; --surface: #FFFFFF; --surface-2: #F8FAFC; --border: #E2E8F0; --text: #102A43; --muted: #52667A;
+  --chart-grid: #E2E8F0; --chart-axis: #52667A;
+  color-scheme: light;
+}
+.dark {
+  --bg: #0B1726; --surface: #102A43; --surface-2: #14324F; --border: #24476B; --text: #E6EEF8; --muted: #9FB3C8;
+  --chart-grid: #24476B; --chart-axis: #9FB3C8;
+  color-scheme: dark;
+}
+html, body { background: var(--bg); color: var(--text); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+.surface { background: var(--surface); border: 1px solid var(--border); }
+.text-muted { color: var(--muted); }
+.border-app { border-color: var(--border); }
+.bg-surface-2 { background: var(--surface-2); }
+:focus-visible { outline: 2px solid #2563EB; outline-offset: 2px; }
+input, select, textarea { color: var(--text); background: var(--surface); }
+.tabular { font-variant-numeric: tabular-nums; }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Impression A4 des rapports */
+@page { size: A4; margin: 14mm 12mm; }
+@media print {
+  .no-print { display: none !important; }
+  html, body { background: #fff !important; color: #000 !important; }
+  .print-page { box-shadow: none !important; border: 0 !important; }
+  .print-break { break-before: page; }
+  .print-avoid { break-inside: avoid; }
+  [data-shell-content] { padding-left: 0 !important; }
+  main { padding: 0 !important; max-width: none !important; }
+}
