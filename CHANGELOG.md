@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## [1.1.0] — 2026-12-08
+- Saisie › onglet **Fichier par paramètre** : modèle Excel par paramètre et par automate, import en masse de plusieurs séries (une ligne par date) avec contrôle ligne par ligne, envoi chronologique au moteur serveur, arrêt/reprise ; export Excel du paramètre (données, tableau réimportable, statistiques).
+- `lib/qc/param-import.ts` + 10 tests (dates Excel/JJ-MM-AAAA, heures, qualitatif, doublons, aller-retour .xlsx).
+
 ## [1.0.1] — 2026-12-08
 - Migration 7 : retrait du droit d'exécution PUBLIC/anon sur les fonctions (faille détectée par le contrôle de sécurité Supabase) ; search_path figé partout.
 - Données de démonstration : chargeur compact (41 Ko au lieu de 1,1 Mo), Z-scores au centième, identifiants déterministes.

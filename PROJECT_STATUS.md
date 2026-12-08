@@ -18,6 +18,10 @@ Fournir l'archive du dépôt et ce fichier. Points d'entrée : `lib/qc/engine.ts
 - Variables Vercel déclarées : URL Supabase, clé publishable, `NEXT_PUBLIC_APP_ENV=demo`, `NEXT_PUBLIC_SITE_URL`, `CRON_SECRET`. **Reste à ajouter par le responsable : `SUPABASE_SERVICE_ROLE_KEY`** (sans elle, l'enregistrement des résultats QC et l'administration des comptes échouent), puis redéployer.
 - Supabase Auth à configurer : Site URL = https://clbt-qc-demo.vercel.app ; Redirect URL = https://clbt-qc-demo.vercel.app/auth/callback.
 
+## V1.1.0 (08/12/2026)
+- Import/export Excel **par paramètre** (Saisie › Fichier par paramètre). Testé : 112 tests unitaires dont aller-retour .xlsx ; compilation OK. Non testé en conditions réelles avec un compte connecté.
+- Tant que `NEXT_PUBLIC_APP_ENV=demo`, les résultats saisis ou importés sont marqués « démo ». Purge des données fictives + passage en production : en attente de confirmation.
+
 ## À valider par le laboratoire (priorité 1)
 1. Déployer l'application sur Vercel avec `NEXT_PUBLIC_APP_ENV=demo` et les clés du projet démo ; créer le premier compte puis le promouvoir super administrateur.
 2. Exécuter les scénarios V5/V6 du protocole (navigateurs, iOS/Android, impression A4, temps réel).

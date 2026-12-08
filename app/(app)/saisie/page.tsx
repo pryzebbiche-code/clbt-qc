@@ -5,6 +5,7 @@ import { Badge, Button, Card, CardBody, CardHeader, Empty, Field, Input, Modal, 
 import { useApp, useLookups } from '@/components/providers';
 import { EvalBadge, RunBadge } from '@/components/status';
 import { useOnline } from '@/lib/hooks';
+import { ParamFile } from '@/components/param-file';
 import { normalizeUnit, parseDecimal, parseTable } from '@/lib/qc/parse';
 import { submitResults, type SubmitBody, type SubmitResult } from '@/lib/qc/submit';
 import { RULE_DEFINITIONS, type RuleCode } from '@/lib/qc/rules';
@@ -17,7 +18,7 @@ export default function SaisiePage() {
   const { ref, can } = useApp();
   const L = useLookups();
   const online = useOnline();
-  const [tab, setTab] = useState<'single' | 'group'>('group');
+  const [tab, setTab] = useState<'single' | 'group' | 'file'>('group');
   const instruments = ref.instruments.filter((i) => i.active && can('results.enter', i.unit_id));
   const [instrumentId, setInstrumentId] = useState('');
   const [runCode, setRunCode] = useState('');
@@ -55,25 +56,26 @@ export default function SaisiePage() {
             {ref.units.map((u) => { const list = instruments.filter((i) => i.unit_id === u.id); return list.length ? <optgroup key={u.id} label={u.name}>{list.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}</optgroup> : null; })}
           </Select>
         </Field>
-        <Field label="Série analytique" required hint="Identifiant unique de la série sur l’automate"><Input value={runCode} onChange={(e) => setRunCode(e.target.value)} maxLength={60} /></Field>
-        <Field label="Date et heure de la série" required><Input type="datetime-local" value={runAt} max={toLocalInput(new Date())} onChange={(e) => setRunAt(e.target.value)} /></Field>
+        {tab !== 'file' && <Field label="Série analytique" required hint="Identifiant unique de la série sur l’automate"><Input value={runCode} onChange={(e) => setRunCode(e.target.value)} maxLength={60} /></Field>}
+        {tab !== 'file' && <Field label="Date et heure de la série" required><Input type="datetime-local" value={runAt} max={toLocalInput(new Date())} onChange={(e) => setRunAt(e.target.value)} /></Field>}
         <Field label="Lot de réactif (optionnel)">
           <Select value={reagentLot} onChange={(e) => setReagentLot(e.target.value)}>
             <option value="">—</option>{ref.reagentLots.filter((r) => r.active && (!r.instrument_id || r.instrument_id === instrumentId)).map((r) => <option key={r.id} value={r.id}>{r.reagent_name} · {r.lot_number}</option>)}
           </Select>
         </Field>
-        <div className="flex items-end"><Tabs value={tab} onChange={setTab} items={[{ value: 'group', label: <span className="inline-flex items-center gap-1"><Table2 className="size-4" />Groupée</span> }, { value: 'single', label: <span className="inline-flex items-center gap-1"><FlaskConical className="size-4" />Individuelle</span> }]} /></div>
+        <div className="flex items-end"><Tabs value={tab} onChange={setTab} items={[{ value: 'group', label: <span className="inline-flex items-center gap-1"><Table2 className="size-4" />Groupée</span> }, { value: 'single', label: <span className="inline-flex items-center gap-1"><FlaskConical className="size-4" />Individuelle</span> }, { value: 'file', label: <span className="inline-flex items-center gap-1"><FileSpreadsheet className="size-4" />Fichier par paramètre</span> }]} /></div>
       </CardBody></Card>
 
       {!instruments.length ? <Empty>Aucun automate accessible en saisie pour votre profil.</Empty>
         : !instrumentId ? <Empty>Sélectionner un automate.</Empty>
         : !levels.length ? <Empty>Aucun niveau de contrôle actif sur {instrument?.name}. Configurer les niveaux dans Administration.</Empty>
+        : tab === 'file' ? <ParamFile key={instrumentId} instrumentId={instrumentId} levels={levels} reagentLot={reagentLot} online={online} />
         : tab === 'single' ? <SingleEntry levels={levels} runAt={new Date(runAt)} disabled={saving || !online || !runCode.trim()} saving={saving}
             onSubmit={(e) => send({ ...base(), entries: [{ ...e, reagent_lot_id: reagentLot || null }] })} />
         : <GroupEntry key={instrumentId} levels={levels} runAt={new Date(runAt)} disabled={saving || !online || !runCode.trim()} saving={saving}
             onSubmit={(entries) => send({ ...base(), entries: entries.map((e) => ({ ...e, reagent_lot_id: reagentLot || null })) })} />}
 
-      {result && <ResultPanel result={result} />}
+      {result && tab !== 'file' && <ResultPanel result={result} />}
       <Modal open={!!confirm} onClose={() => setConfirm(null)} title="Résultats déjà présents dans cette série">
         <p className="text-sm">Un résultat existe déjà pour : <b>{confirm?.levels.join(', ')}</b>.</p>
         <p className="text-muted mt-2 text-sm">Confirmer qu’il s’agit d’une <b>répétition</b> du contrôle : le résultat initial et ses violations sont conservés, la nouvelle mesure est enregistrée comme répétition. Sinon, modifier l’identifiant de série.</p>

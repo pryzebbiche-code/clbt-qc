@@ -1,6 +1,6 @@
 {
   "name": "clbt-qc",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "private": true,
   "description": "CLBT Quality Control — gestion des contrôles qualité internes (Laboratoire Central de Biologie et de Toxicologie, EHS Ali Aït Idir)",
   "engines": {
