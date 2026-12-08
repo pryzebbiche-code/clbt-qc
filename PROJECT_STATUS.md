@@ -14,6 +14,9 @@ Fournir l'archive du dépôt et ce fichier. Points d'entrée : `lib/qc/engine.ts
 
 ## Environnement de démonstration
 - Projet Supabase **clbt-qc-demo** (réf. `goxilwhszqkhrbfmorqw`, région eu-west-3, plan gratuit) créé le 08/12/2026 : migrations 1–7 appliquées, données fictives chargées (2 450 résultats, 13 règles, 29 NC), contrôle de sécurité Supabase traité.
+- Code sur GitHub : `pryzebbiche-code/clbt-qc` (privé). Projet Vercel **clbt-qc-demo** (équipe « moi ») relié au dépôt : chaque push sur `main` redéploie. URL : https://clbt-qc-demo.vercel.app — compilation réussie le 08/12/2026, page de connexion vérifiée.
+- Variables Vercel déclarées : URL Supabase, clé publishable, `NEXT_PUBLIC_APP_ENV=demo`, `NEXT_PUBLIC_SITE_URL`, `CRON_SECRET`. **Reste à ajouter par le responsable : `SUPABASE_SERVICE_ROLE_KEY`** (sans elle, l'enregistrement des résultats QC et l'administration des comptes échouent), puis redéployer.
+- Supabase Auth à configurer : Site URL = https://clbt-qc-demo.vercel.app ; Redirect URL = https://clbt-qc-demo.vercel.app/auth/callback.
 
 ## À valider par le laboratoire (priorité 1)
 1. Déployer l'application sur Vercel avec `NEXT_PUBLIC_APP_ENV=demo` et les clés du projet démo ; créer le premier compte puis le promouvoir super administrateur.
